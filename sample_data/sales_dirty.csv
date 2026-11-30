@@ -1,0 +1,16 @@
+Order ID , Customer Name , Region , Product Category , Units Sold , Unit Price , Revenue , Order Date
+1001,  Alice Johnson , West , Electronics , 3 , $299.50 , $898.50 , 2026-10-01
+1002, Bob Smith , East , Furniture , 2 , $150.00 , $300.00 , 2026-10-02
+1002, Bob Smith , East , Furniture , 2 , $150.00 , $300.00 , 2026-10-02
+1003, Charlie Lee , , Electronics , 5 , $120.00 , $600.00 , 2026-10-03
+1004, Diana Prince , North , Office Supplies , , $25.00 , $250.00 , 2026-10-04
+1005, Evan Wright , West , Electronics , 1 , $999.00 , , 2026-10-05
+1006, Fiona Patel , South , Furniture , 4 , $210.00 , $840.00 , 2026-10-06
+, , , , , , ,
+1007, George Kim , West , Office Supplies , 10 , $12.50 , $125.00 , 2026-10-07
+1008, Hannah Abbott , East , Electronics , 2 , $450.00 , $900.00 , 2026-10-08
+1008, Hannah Abbott , East , Electronics , 2 , $450.00 , $900.00 , 2026-10-08
+1009, Ian Malcolm , North , Furniture , 3 , $320.00 , $960.00 , 2026-10-09
+1010, Julia Roberts , South , Electronics , 6 , $180.00 , $1080.00 , 2026-10-10
+1011, Kevin Hart , West , Furniture , 2 , NA , $400.00 , 2026-10-11
+1012, Laura Palmer , East , Office Supplies , 8 , $19.00 , $152.00 , 2026-10-12

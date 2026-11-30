@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud-Based Automated Data Processing &amp; Storage System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">TOPIC 27</div>
+      <div>
+        <h1>Cloud-Based Automated Data Processing &amp; Storage System</h1>
+        <p class="subtitle">Python Processing Engine &bull; Ubuntu VirtualBox Deployment &bull; Amazon S3 Storage</p>
+      </div>
+    </div>
+    <div class="status-pills">
+      <div id="storage-pill" class="pill pill-info">Storage: Connecting...</div>
+      <div id="host-pill" class="pill pill-neutral">Host: Loading...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Resource Utilization Strip -->
+    <section class="card resource-strip" aria-label="Resource Utilization">
+      <div class="section-header compact">
+        <h2>VM / Server Resource Utilization</h2>
+        <button id="refresh-metrics-btn" class="btn btn-ghost btn-sm" type="button">Refresh Telemetry</button>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <span class="metric-label">CPU Utilization</span>
+          <strong id="metric-cpu" class="metric-value">--%</strong>
+          <div class="meter"><div id="bar-cpu" class="meter-fill"></div></div>
+          <span id="metric-cores" class="metric-sub">-- cores</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Memory (RAM)</span>
+          <strong id="metric-ram" class="metric-value">--%</strong>
+          <div class="meter"><div id="bar-ram" class="meter-fill"></div></div>
+          <span id="metric-ram-detail" class="metric-sub">-- / -- MB</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Disk Utilization</span>
+          <strong id="metric-disk" class="metric-value">--%</strong>
+          <div class="meter"><div id="bar-disk" class="meter-fill"></div></div>
+          <span id="metric-disk-detail" class="metric-sub">-- / -- GB</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">S3 Bucket Footprint</span>
+          <strong id="metric-s3-count" class="metric-value">-- objects</strong>
+          <span id="metric-s3-bytes" class="metric-sub">-- KB stored</span>
+          <span id="metric-proc-rss" class="metric-sub">Worker RSS: -- MB</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- Left Column: Upload & Pipeline Config -->
+      <section class="card upload-card">
+        <div class="section-header">
+          <h2>1. Upload Dataset &amp; Configure Pipeline</h2>
+        </div>
+
+        <form id="upload-form">
+          <div id="dropzone" class="dropzone" tabindex="0">
+            <input id="file-input" type="file" name="file" accept=".csv,.txt,.tsv,.log" hidden />
+            <div class="dropzone-icon">CSV / TXT</div>
+            <p class="dropzone-title">Drag &amp; drop a CSV or TXT file here, or <span class="link-like">browse</span></p>
+            <p id="selected-file-label" class="dropzone-sub">Supported: .csv, .txt, .tsv, .log (max 50 MB)</p>
+          </div>
+
+          <div class="sample-bar">
+            <span class="sample-label">Quick Demo Datasets:</span>
+            <button type="button" id="run-sample-csv" class="btn btn-secondary btn-sm">Run Sample CSV</button>
+            <button type="button" id="run-sample-txt" class="btn btn-secondary btn-sm">Run Sample Log (.txt)</button>
+          </div>
+
+          <div class="form-section">
+            <h3>Cleaning &amp; Normalization</h3>
+            <div class="form-row two-col">
+              <label>
+                <span>Processing Mode</span>
+                <select name="mode" id="opt-mode">
+                  <option value="auto" selected>Auto-detect (CSV / TXT)</option>
+                  <option value="tabular">Tabular (CSV / Delimited)</option>
+                  <option value="text">Plain Text / Logs</option>
+                </select>
+              </label>
+              <label>
+                <span>Missing Value Strategy</span>
+                <select name="missing_strategy" id="opt-missing">
+                  <option value="fill_smart" selected>Smart Impute (Median / Unknown)</option>
+                  <option value="drop_rows">Drop Rows with Missing Values</option>
+                  <option value="fill_value">Fill With Custom Value</option>
+                  <option value="keep">Keep Missing Values</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="custom-fill-row" class="form-row hidden">
+              <label>
+                <span>Custom Fill Value</span>
+                <input type="text" name="fill_value" id="opt-fill-value" value="Unknown" placeholder="e.g. N/A or 0" />
+              </label>
+            </div>
+
+            <div class="checkbox-grid">
+              <label class="checkbox-item"><input type="checkbox" name="drop_duplicates" checked /> Remove Duplicates</label>
+              <label class="checkbox-item"><input type="checkbox" name="trim_whitespace" checked /> Trim Whitespace</label>
+              <label class="checkbox-item"><input type="checkbox" name="standardize_columns" checked /> Standardize Headers</label>
+              <label class="checkbox-item"><input type="checkbox" name="auto_cast_types" checked /> Auto-Cast Numbers</label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Filtering &amp; Sorting (Optional)</h3>
+            <div class="form-row three-col">
+              <label>
+                <span>Filter Column</span>
+                <input type="text" name="filter_column" id="opt-filter-col" placeholder="e.g. region (blank=all)" />
+              </label>
+              <label>
+                <span>Operator</span>
+                <select name="filter_operator" id="opt-filter-op">
+                  <option value="contains" selected>Contains</option>
+                  <option value="equals">Equals</option>
+                  <option value="not_equals">Not Equals</option>
+                  <option value="gt">Greater Than (&gt;)</option>
+                  <option value="gte">Greater/Equal (&ge;)</option>
+                  <option value="lt">Less Than (&lt;)</option>
+                  <option value="lte">Less/Equal (&le;)</option>
+                  <option value="not_empty">Not Empty</option>
+                </select>
+              </label>
+              <label>
+                <span>Filter Value</span>
+                <input type="text" name="filter_value" id="opt-filter-val" placeholder="e.g. West or ERROR" />
+              </label>
+            </div>
+
+            <div class="form-row two-col">
+              <label>
+                <span>Sort Column (or 'length' for text)</span>
+                <input type="text" name="sort_column" id="opt-sort-col" placeholder="e.g. revenue" />
+              </label>
+              <label>
+                <span>Sort Direction</span>
+                <select name="sort_order" id="opt-sort-order">
+                  <option value="asc" selected>Ascending (A-Z / Low-High)</option>
+                  <option value="desc">Descending (Z-A / High-Low)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <button id="submit-btn" type="submit" class="btn btn-primary btn-full">
+            Upload to S3 &amp; Run Automated Pipeline
+          </button>
+        </form>
+      </section>
+
+      <!-- Right Column: Live Job Status & History -->
+      <section class="card status-card">
+        <div class="section-header">
+          <h2>2. Processing Status &amp; Recent Jobs</h2>
+          <span id="active-job-badge" class="badge badge-idle">Idle</span>
+        </div>
+
+        <div id="job-status-panel" class="status-panel">
+          <div class="status-top">
+            <div>
+              <div id="status-filename" class="status-filename">No active job selected</div>
+              <div id="status-stage" class="status-stage">Upload a file or run a sample dataset to begin.</div>
+            </div>
+            <div id="status-pct" class="status-pct">0%</div>
+          </div>
+          <div class="progress-track">
+            <div id="status-progress-bar" class="progress-bar" style="width: 0%"></div>
+          </div>
+
+          <div id="stage-logs" class="stage-logs">
+            <div class="empty-hint">Pipeline execution logs will appear here in real time.</div>
+          </div>
+        </div>
+
+        <div class="history-section">
+          <div class="section-header compact">
+            <h3>Recent Jobs</h3>
+            <button id="refresh-jobs-btn" class="btn btn-ghost btn-sm" type="button">Refresh</button>
+          </div>
+          <div id="jobs-history" class="jobs-list">
+            <div class="empty-hint">No jobs processed yet.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Results Section: Record Counts & Analytical Summaries -->
+    <section id="results-section" class="card results-card hidden">
+      <div class="section-header">
+        <div>
+          <h2>3. Record Counts &amp; Analytical Summary</h2>
+          <p id="result-subtitle" class="subtitle"></p>
+        </div>
+        <div id="download-buttons" class="download-actions"></div>
+      </div>
+
+      <!-- KPI Record Counts -->
+      <div id="record-kpis" class="kpi-grid"></div>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-overview" type="button">Overview &amp; Cleaning Audit</button>
+        <button class="tab-btn" data-tab="tab-profiles" type="button">Column Profiles &amp; Stats</button>
+        <button class="tab-btn" data-tab="tab-preview" type="button">Data Preview (Raw vs Processed)</button>
+        <button class="tab-btn" data-tab="tab-s3" type="button">Job S3 Artifacts</button>
+      </div>
+
+      <div id="tab-overview" class="tab-panel active">
+        <div class="two-pane">
+          <div class="subcard">
+            <h3>Automated Cleaning &amp; Transformation Log</h3>
+            <ul id="cleaning-actions-list" class="audit-list"></ul>
+          </div>
+          <div class="subcard">
+            <h3>Job Execution &amp; Resource Metrics</h3>
+            <div id="job-resource-details" class="kv-list"></div>
+            <div id="text-analytics-box" class="hidden" style="margin-top: 16px;">
+              <h3>Text &amp; Log Analytics</h3>
+              <div id="text-analytics-content"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-profiles" class="tab-panel">
+        <div class="table-wrap">
+          <table id="profiles-table" class="data-table">
+            <thead>
+              <tr>
+                <th>Column</th>
+                <th>Type</th>
+                <th>Non-Null</th>
+                <th>Nulls</th>
+                <th>Unique</th>
+                <th>Min / Max</th>
+                <th>Mean / Median</th>
+                <th>Top Values</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-preview" class="tab-panel">
+        <div class="preview-toolbar">
+          <div class="btn-group">
+            <button id="preview-processed-btn" class="btn btn-sm btn-secondary active-toggle" type="button">Processed Output</button>
+            <button id="preview-raw-btn" class="btn btn-sm btn-ghost" type="button">Raw Input</button>
+          </div>
+          <span id="preview-caption" class="metric-sub">Showing sample rows</span>
+        </div>
+        <div class="table-wrap">
+          <table id="preview-table" class="data-table"></table>
+        </div>
+      </div>
+
+      <div id="tab-s3" class="tab-panel">
+        <div id="job-artifacts-grid" class="artifacts-grid"></div>
+      </div>
+    </section>
+
+    <!-- S3 Bucket Explorer -->
+    <section class="card s3-explorer-card">
+      <div class="section-header">
+        <div>
+          <h2>4. Amazon S3 Bucket Explorer</h2>
+          <p id="s3-bucket-caption" class="subtitle">Inspect raw uploads, cleaned datasets, and summary reports stored in S3.</p>
+        </div>
+        <div class="explorer-controls">
+          <select id="s3-prefix-filter">
+            <option value="">All Prefixes</option>
+            <option value="raw/">raw/</option>
+            <option value="processed/">processed/</option>
+            <option value="reports/">reports/</option>
+          </select>
+          <button id="refresh-s3-btn" class="btn btn-secondary btn-sm" type="button">Refresh Bucket</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="s3-objects-table" class="data-table">
+          <thead>
+            <tr>
+              <th>S3 Key</th>
+              <th>S3 URI</th>
+              <th>Size</th>
+              <th>Backend</th>
+              <th>Last Modified (UTC)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="6" class="empty-hint">Loading S3 objects...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

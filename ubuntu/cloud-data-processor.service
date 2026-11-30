@@ -1,0 +1,15 @@
+[Unit]
+Description=Cloud-Based Automated Data Processing and Storage System (Topic 27)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/cloud-data-processor
+EnvironmentFile=/home/ubuntu/cloud-data-processor/.env
+ExecStart=/home/ubuntu/cloud-data-processor/.venv/bin/uvicorn backend.app:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

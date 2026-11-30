@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cloud-data-processor-topic27
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: STORAGE_MODE
+        value: auto
+      - key: S3_BUCKET_NAME
+        value: cloud-data-processor-bucket
+      - key: AWS_REGION
+        value: us-east-1

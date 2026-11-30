@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Project Topic 27 Report — Cloud-Based Automated Data Processing and Storage System</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 15mm 18mm 15mm;
+      @top-left {
+        content: "Cloud Computing Project #27 — Automated Data Processing & Storage System";
+        font-family: "Times New Roman", Times, serif;
+        font-size: 8.5pt;
+        color: #475569;
+        border-bottom: 0.75pt solid #cbd5e1;
+        padding-bottom: 4pt;
+        width: 100%;
+      }
+      @bottom-left {
+        content: "Department of Computer Science & Engineering | B.Tech CSE";
+        font-family: "Times New Roman", Times, serif;
+        font-size: 8.5pt;
+        color: #475569;
+        border-top: 0.75pt solid #cbd5e1;
+        padding-top: 4pt;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "Times New Roman", Times, serif;
+        font-size: 8.5pt;
+        color: #475569;
+        border-top: 0.75pt solid #cbd5e1;
+        padding-top: 4pt;
+      }
+    }
+
+    @page :first {
+      @top-left { content: none; }
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      line-height: 1.42;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    /* Cover / Title Page */
+    .cover-page {
+      page-break-after: always;
+      padding-top: 8mm;
+    }
+
+    .dept-header {
+      text-align: center;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 12pt;
+      letter-spacing: 0.03em;
+    }
+
+    .course-header {
+      text-align: center;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 10.5pt;
+      margin-top: 3pt;
+      letter-spacing: 0.02em;
+    }
+
+    .header-rule {
+      height: 2pt;
+      background: #1d4ed8;
+      margin: 14pt 0 22pt;
+    }
+
+    .report-kicker {
+      text-align: center;
+      color: #0284c7;
+      font-weight: 700;
+      font-size: 12pt;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .project-number {
+      text-align: center;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 17pt;
+      margin: 8pt 0 6pt;
+    }
+
+    .project-title {
+      text-align: center;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 21pt;
+      line-height: 1.25;
+      margin: 0 auto 14pt;
+      max-width: 92%;
+    }
+
+    .cover-abstract {
+      text-align: center;
+      color: #334155;
+      font-size: 10pt;
+      line-height: 1.55;
+      max-width: 90%;
+      margin: 0 auto 22pt;
+    }
+
+    .supervisor-box {
+      background: #ecfdf5;
+      border: 1pt solid #bbf7d0;
+      border-radius: 6pt;
+      padding: 12pt 16pt;
+      text-align: center;
+      margin: 0 auto 24pt;
+    }
+
+    .supervisor-label {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .supervisor-name {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin: 3pt 0 2pt;
+    }
+
+    .supervisor-role {
+      font-size: 9.5pt;
+      color: #1e40af;
+    }
+
+    .team-heading {
+      text-align: center;
+      color: #1e3a8a;
+      font-size: 10.5pt;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 10pt;
+      text-transform: uppercase;
+    }
+
+    .cover-footer {
+      margin-top: 22pt;
+      text-align: center;
+      font-size: 9pt;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    /* Section Headings */
+    h2.sec-title {
+      color: #1e3a8a;
+      font-size: 13pt;
+      font-weight: 750;
+      margin: 16pt 0 6pt;
+      padding-bottom: 3pt;
+      border-bottom: 1.25pt solid #2563eb;
+      page-break-after: avoid;
+    }
+
+    h3.sub-title {
+      color: #1d4ed8;
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin: 11pt 0 4pt;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 7pt;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4pt 0 8pt 16pt;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4pt;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8pt 0 12pt;
+      font-size: 9pt;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 7pt 8pt;
+      border: 0.6pt solid #1e3a8a;
+    }
+
+    td {
+      padding: 6.5pt 8pt;
+      border: 0.6pt solid #cbd5e1;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .status-pass {
+      color: #15803d;
+      font-weight: 800;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: #f1f5f9;
+      border: 0.75pt solid #cbd5e1;
+      border-left: 3pt solid #2563eb;
+      border-radius: 4pt;
+      padding: 8pt 10pt;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.2pt;
+      line-height: 1.4;
+      color: #0f172a;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 6pt 0 10pt;
+      page-break-inside: avoid;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      padding: 1pt 3pt;
+      border-radius: 2pt;
+      color: #0f172a;
+    }
+
+    .callout {
+      background: #eff6ff;
+      border: 0.75pt solid #bfdbfe;
+      border-left: 3pt solid #1d4ed8;
+      border-radius: 4pt;
+      padding: 8pt 10pt;
+      margin: 8pt 0 10pt;
+      font-size: 9.2pt;
+      page-break-inside: avoid;
+    }
+
+    .diagram-box {
+      border: 0.75pt solid #cbd5e1;
+      border-radius: 6pt;
+      padding: 10pt;
+      background: #f8fafc;
+      margin: 8pt 0 10pt;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .fig-caption {
+      font-size: 8.8pt;
+      font-style: italic;
+      color: #475569;
+      text-align: center;
+      margin: 4pt 0 10pt;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover-page">
+    <div class="dept-header">DEPARTMENT OF COMPUTER SCIENCE &amp; ENGINEERING</div>
+    <div class="course-header">B.TECH COMPUTER SCIENCE &amp; ENGINEERING &nbsp;|&nbsp; CLOUD COMPUTING LABORATORY</div>
+    <div class="header-rule"></div>
+
+    <div class="report-kicker">Cloud Computing Laboratory Project Report</div>
+    <div class="project-number">PROJECT TOPIC #27</div>
+    <h1 class="project-title">Cloud-Based Automated Data Processing and Storage System</h1>
+
+    <p class="cover-abstract">
+      A full-stack Python and cloud-storage web application enabling users to upload CSV or text datasets and
+      automatically execute data cleaning, filtering, sorting, and analytical summary generation. Built for
+      Ubuntu on VirtualBox with Python processing scripts, Amazon S3 object persistence (with automatic local
+      S3-compatible fallback), real-time processing status tracking, record count accounting, and live VM
+      resource utilization telemetry.
+    </p>
+
+    <div class="supervisor-box">
+      <div class="supervisor-label">Project Coordinator &amp; Supervisor:</div>
+      <div class="supervisor-name">Prof. Anusuya Bera</div>
+      <div class="supervisor-role">Assistant Professor, Department of Computer Science &amp; Engineering</div>
+    </div>
+
+    <div class="team-heading">Project Team Members</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 7%;">SL</th>
+          <th style="width: 28%;">Student Name</th>
+          <th style="width: 30%;">University Roll Number</th>
+          <th style="width: 35%;">Project Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td><strong>Soumyajit Garai</strong></td>
+          <td><strong>UG/02/BTCSE/2023/127</strong></td>
+          <td>Lead Developer, Python Processing Engine &amp; Amazon S3 Integration</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td><strong>Rajveer Singh</strong></td>
+          <td><strong>UG/02/BTCSE/2023/074</strong></td>
+          <td>Web Dashboard UI, Ubuntu VirtualBox Deployment &amp; QA Testing</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cover-footer">
+      <strong>Academic Year:</strong> 2026&ndash;2027 &nbsp;|&nbsp;
+      <strong>Laboratory Assessment:</strong> Project Topic 27 &nbsp;|&nbsp;
+      <strong>Project Directory:</strong> <code>cloud-data-processor</code>
+    </div>
+  </div>
+
+  <!-- BODY CONTENT -->
+  <h2 class="sec-title">1. Executive Summary &amp; Abstract</h2>
+  <p>
+    Modern cloud data workflows require automated ingestion pipelines that transform raw, inconsistent files into
+    clean, structured, and query-ready outputs without manual spreadsheet intervention. This project,
+    <strong>Cloud Computing Project Topic #27</strong>, presents the architecture, implementation, testing, and
+    deployment of the <strong>Cloud-Based Automated Data Processing and Storage System</strong>.
+  </p>
+  <p>
+    The platform pairs a responsive browser dashboard with a <strong>FastAPI</strong> backend and a modular Python
+    processing engine powered by <strong>Pandas</strong>, <strong>boto3</strong>, and <strong>psutil</strong>.
+    Users upload CSV, TSV, log, or plain-text files and configure cleaning, filtering, and sorting rules. An
+    asynchronous background pipeline stores the raw upload in <strong>Amazon S3</strong>, cleans and analyzes the
+    dataset, records exact record-count transitions and VM resource consumption, persists the cleaned output and
+    JSON/TXT analytical reports back to S3, and displays live status updates and interactive summaries in the web UI.
+  </p>
+
+  <h2 class="sec-title">2. System Objectives &amp; Scope</h2>
+  <ul>
+    <li><strong>Automated Multi-Format Ingestion:</strong> Support both structured tabular datasets (<code>.csv</code>, <code>.tsv</code>, delimited <code>.txt</code>) and unstructured plain-text/log files (<code>.txt</code>, <code>.log</code>) via automatic delimiter and format detection.</li>
+    <li><strong>Configurable Data Cleaning:</strong> Standardize column headers to <code>snake_case</code>, trim whitespace, normalize blank/NA tokens, remove empty rows/columns, deduplicate records, auto-cast currency/numeric fields, and handle missing values (smart median/mode imputation, row dropping, or custom fill).</li>
+    <li><strong>Dynamic Filtering &amp; Sorting:</strong> Provide column-level filtering (<code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>gt</code>, <code>gte</code>, <code>lt</code>, <code>lte</code>, <code>not_empty</code>) and deterministic ascending/descending sorting.</li>
+    <li><strong>Analytical Summary Generation:</strong> Compute raw-to-final record counts, per-column statistical profiles (non-null, null %, unique, min, max, mean, median, std, sum, top frequencies), and text/log frequency analytics.</li>
+    <li><strong>Amazon S3 Cloud Storage:</strong> Store raw uploads, cleaned outputs, and analytical reports in Amazon S3 (<code>raw/</code>, <code>processed/</code>, <code>reports/</code>) with an automatic local S3-compatible bucket simulator when AWS credentials are not configured.</li>
+    <li><strong>Resource Utilization &amp; Ubuntu VirtualBox Deployment:</strong> Monitor host CPU, RAM, disk, worker RSS memory, and job throughput (records/sec), packaged with automated Ubuntu provisioning, CLI execution, and <code>systemd</code> service scripts.</li>
+  </ul>
+
+  <h2 class="sec-title">3. Dual-Environment System Architecture</h2>
+  <p>
+    A core design requirement is environment portability: the identical FastAPI server and Python processing modules
+    run seamlessly both during local development and inside an Ubuntu VirtualBox VM connected to Amazon S3 or
+    containerized cloud hosts.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Architectural Dimension</th>
+        <th style="width: 38%;">Environment 1: Local / Simulator Mode</th>
+        <th style="width: 38%;">Environment 2: Ubuntu VirtualBox + AWS S3</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Operating System</strong></td>
+        <td>Windows 11 / Local Python 3.14 VirtualEnv</td>
+        <td>Ubuntu 22.04 / 24.04 LTS on Oracle VirtualBox (x86_64)</td>
+      </tr>
+      <tr>
+        <td><strong>Web &amp; API Runtime</strong></td>
+        <td>FastAPI + Uvicorn (<code>127.0.0.1:8000</code>)</td>
+        <td>FastAPI + Uvicorn (<code>0.0.0.0:8000</code>) via NAT Port Forwarding</td>
+      </tr>
+      <tr>
+        <td><strong>Object Storage</strong></td>
+        <td>Local S3 Simulator (<code>s3_local_bucket/</code> + <code>.meta.json</code>)</td>
+        <td>Amazon S3 Bucket via <code>boto3</code> (<code>STORAGE_MODE=s3</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Processing Engine</strong></td>
+        <td><code>processor/data_processor.py</code> (Pandas + Python)</td>
+        <td>Identical Python engine + standalone <code>processor/cli.py</code></td>
+      </tr>
+      <tr>
+        <td><strong>Resource Telemetry</strong></td>
+        <td><code>psutil</code> (CPU %, RAM MB, Disk GB, Worker RSS)</td>
+        <td><code>psutil</code> + <code>/proc/meminfo</code> &amp; <code>os.getloadavg()</code> fallback</td>
+      </tr>
+      <tr>
+        <td><strong>Process Lifecycle</strong></td>
+        <td>Interactive Uvicorn CLI / <code>pytest</code> runner</td>
+        <td><code>ubuntu/setup_ubuntu.sh</code> + <code>systemd</code> unit (<code>cloud-data-processor.service</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="diagram-box">
+    <svg width="620" height="175" viewBox="0 0 620 175" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto; font-family:'Times New Roman', Times, serif;">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#1d4ed8" />
+        </marker>
+      </defs>
+      <rect x="10" y="55" width="120" height="62" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="70" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Web Dashboard</text>
+      <text x="70" y="94" text-anchor="middle" font-size="8.5" fill="#334155">HTML5 / CSS3 / JS</text>
+      <text x="70" y="107" text-anchor="middle" font-size="8" fill="#475569">Upload &amp; Analytics</text>
+
+      <line x1="130" y1="86" x2="172" y2="86" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <rect x="175" y="45" width="135" height="82" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+      <text x="242" y="68" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">FastAPI Backend</text>
+      <text x="242" y="83" text-anchor="middle" font-size="8.5" fill="#334155">REST API &amp; Workers</text>
+      <text x="242" y="97" text-anchor="middle" font-size="8" fill="#475569">JobStore (jobs.json)</text>
+      <text x="242" y="111" text-anchor="middle" font-size="8" fill="#475569">Resource Monitor</text>
+
+      <line x1="310" y1="68" x2="358" y2="42" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="310" y1="104" x2="358" y2="130" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <rect x="362" y="12" width="245" height="62" rx="6" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="484" y="32" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Python Data Processor (Ubuntu VM)</text>
+      <text x="484" y="47" text-anchor="middle" font-size="8.5" fill="#334155">Clean &bull; Deduplicate &bull; Impute &bull; Filter &bull; Sort</text>
+      <text x="484" y="61" text-anchor="middle" font-size="8" fill="#475569">Tabular (Pandas) + Plain-Text / Log Pipeline</text>
+
+      <rect x="362" y="98" width="245" height="65" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+      <text x="484" y="118" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">Amazon S3 Object Storage</text>
+      <text x="484" y="133" text-anchor="middle" font-size="8.5" fill="#334155">raw/&lt;job&gt;/ &bull; processed/&lt;job&gt;/ &bull; reports/&lt;job&gt;/</text>
+      <text x="484" y="147" text-anchor="middle" font-size="8" fill="#475569">boto3 S3 Client (Auto-Fallback: Local S3 Bucket)</text>
+    </svg>
+  </div>
+  <div class="fig-caption">Figure 1: End-to-end architecture of the Cloud-Based Automated Data Processing and Storage System.</div>
+
+  <h2 class="sec-title">4. Data Processing Pipeline &amp; Algorithms</h2>
+  <p>
+    Implemented in <code>processor/data_processor.py</code>, the processing engine decodes uploaded bytes
+    (<code>utf-8-sig</code>, <code>utf-8</code>, <code>cp1252</code>, <code>latin-1</code>) and routes input
+    automatically using <code>detect_delimiter_and_mode()</code>:
+  </p>
+
+  <h3 class="sub-title">4.1. Tabular CSV / Delimited Pipeline</h3>
+  <ol>
+    <li><strong>Header Standardization:</strong> Converts headers to unique <code>snake_case</code> identifiers (e.g., <code>Order ID </code> &rarr; <code>order_id</code>) while preserving original-to-standardized column mappings.</li>
+    <li><strong>Whitespace &amp; NA Normalization:</strong> Strips leading/trailing whitespace and maps common missing tokens (<code>""</code>, <code>NA</code>, <code>N/A</code>, <code>null</code>, <code>None</code>, <code>-</code>) to <code>pd.NA</code>, then drops completely empty rows and columns.</li>
+    <li><strong>Numeric Type Auto-Casting:</strong> Strips currency symbols (<code>$</code>, <code>&euro;</code>, <code>&pound;</code>, <code>&#8377;</code>) and thousand-separator commas, converting columns where &ge;85% of non-null entries parse cleanly to numeric dtypes.</li>
+    <li><strong>Deduplication &amp; Missing-Value Handling:</strong> Removes duplicate rows via <code>drop_duplicates()</code> and resolves missing values using the selected strategy: <code>fill_smart</code> (column median for numeric, <code>"Unknown"</code> for text), <code>drop_rows</code>, <code>fill_value</code>, or <code>keep</code>.</li>
+    <li><strong>Filtering, Sorting &amp; Profiling:</strong> Applies typed comparisons (<code>equals</code>, <code>contains</code>, <code>gt</code>/<code>gte</code>/<code>lt</code>/<code>lte</code>, <code>not_empty</code>), deterministic mergesort ordering, and generates per-column descriptive statistics and CSV output.</li>
+  </ol>
+
+  <h3 class="sub-title">4.2. Plain-Text &amp; Server Log Pipeline</h3>
+  <p>
+    Unstructured <code>.txt</code> and <code>.log</code> files undergo line-level whitespace normalization, blank-line
+    and duplicate-line removal, content or character-length filtering, alphabetical or length sorting, and text
+    analytics computing total/unique words, character counts, top terms, and log-level frequencies
+    (<code>INFO</code>, <code>WARN</code>, <code>ERROR</code>, <code>DEBUG</code>).
+  </p>
+
+  <h2 class="sec-title">5. Amazon S3 Cloud Object Storage Architecture</h2>
+  <p>
+    Object storage is encapsulated in <code>processor/s3_storage.py</code> (<code>S3StorageService</code>), supporting
+    three modes configured via <code>STORAGE_MODE</code> in <code>.env</code>: <code>s3</code> (strict AWS S3),
+    <code>local</code> (local S3-compatible directory), and <code>auto</code> (connects to AWS S3 via
+    <code>boto3</code> when credentials/bucket are valid, or falls back to <code>s3_local_bucket/</code> with
+    <code>.meta.json</code> ETag and content-type sidecars).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">S3 Key Prefix</th>
+        <th style="width: 34%;">Artifact Example</th>
+        <th style="width: 44%;">Purpose &amp; Storage Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>raw/&lt;job_id&gt;/</code></td>
+        <td><code>raw/job-a1b2/sales_dirty.csv</code></td>
+        <td>Immutable archival copy of the original uploaded CSV or text file.</td>
+      </tr>
+      <tr>
+        <td><code>processed/&lt;job_id&gt;/</code></td>
+        <td><code>processed/job-a1b2/cleaned_sales_dirty.csv</code></td>
+        <td>Cleaned, deduplicated, filtered, and sorted output dataset.</td>
+      </tr>
+      <tr>
+        <td><code>reports/&lt;job_id&gt;/</code></td>
+        <td><code>summary.json</code> &amp; <code>summary.txt</code></td>
+        <td>Machine-readable JSON and human-readable plain-text analytical reports.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-title">6. Web Backend, REST API &amp; Resource Telemetry</h2>
+  <p>
+    The FastAPI service (<code>backend/app.py</code>) orchestrates background jobs through <code>JobStore</code>
+    (<code>backend/job_store.py</code>), updating status across <code>queued</code> &rarr; <code>uploading_raw</code>
+    &rarr; <code>processing</code> &rarr; <code>uploading_outputs</code> &rarr; <code>completed</code>. Each job
+    is wrapped in <code>JobResourceTracker</code> (<code>processor/resource_monitor.py</code>) to capture exact
+    execution duration, CPU time, memory delta, and record throughput.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 12%;">Method</th>
+        <th style="width: 34%;">API Endpoint</th>
+        <th style="width: 54%;">Functionality</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>GET</code></td>
+        <td><code>/api/health</code> &amp; <code>/api/system/metrics</code></td>
+        <td>Returns server health, active S3 storage metadata, and live CPU/RAM/Disk/RSS metrics.</td>
+      </tr>
+      <tr>
+        <td><code>POST</code></td>
+        <td><code>/api/jobs/upload</code></td>
+        <td>Accepts multipart CSV/TXT upload + cleaning/filter/sort options; returns HTTP 202 <code>job_id</code>.</td>
+      </tr>
+      <tr>
+        <td><code>POST</code></td>
+        <td><code>/api/jobs/run-sample</code></td>
+        <td>Launches 1-click processing on built-in <code>sales_dirty.csv</code> or <code>server_logs.txt</code>.</td>
+      </tr>
+      <tr>
+        <td><code>GET</code></td>
+        <td><code>/api/jobs</code> &amp; <code>/api/jobs/{job_id}</code></td>
+        <td>Polls live stage logs, progress percentage, record counts, and full analytical summaries.</td>
+      </tr>
+      <tr>
+        <td><code>GET</code></td>
+        <td><code>/api/jobs/{job_id}/download/{type}</code></td>
+        <td>Streams <code>raw</code>, <code>cleaned</code>, <code>summary_json</code>, or <code>summary_txt</code> from S3.</td>
+      </tr>
+      <tr>
+        <td><code>GET/DEL</code></td>
+        <td><code>/api/storage/objects</code></td>
+        <td>Lists or deletes S3 bucket objects across <code>raw/</code>, <code>processed/</code>, and <code>reports/</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-title">7. Quality Assurance &amp; Automated Test Results</h2>
+  <p>
+    All processing logic, S3 storage operations, and REST API endpoints are verified using <code>pytest</code>
+    (5/5 automated test cases passing) alongside live CLI and HTTP server verification checks.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 14%;">Check ID</th>
+        <th style="width: 52%;">Test / Verification Scope</th>
+        <th style="width: 22%;">Observed Result</th>
+        <th style="width: 12%;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>TEST-01</strong></td>
+        <td><code>test_api_upload_status_summary_and_storage</code> (CSV upload, async job completion, S3 downloads, bucket list &amp; delete)</td>
+        <td>4 raw &rarr; 3 final rows; HTTP 202/200 verified</td>
+        <td class="status-pass">PASSED</td>
+      </tr>
+      <tr>
+        <td><strong>TEST-02</strong></td>
+        <td><code>test_api_run_sample_txt</code> (Plain-text log ingestion, cleaning, word/log analytics)</td>
+        <td><code>plain_text</code> mode; word analytics verified</td>
+        <td class="status-pass">PASSED</td>
+      </tr>
+      <tr>
+        <td><strong>TEST-03</strong></td>
+        <td><code>test_tabular_csv_cleaning_filtering_sorting</code> (<code>sales_dirty.csv</code> filtered <code>region=West</code>, sorted <code>revenue desc</code>)</td>
+        <td>15 raw &rarr; 1 empty &rarr; 2 dup &rarr; 12 clean &rarr; 4 final</td>
+        <td class="status-pass">PASSED</td>
+      </tr>
+      <tr>
+        <td><strong>TEST-04</strong></td>
+        <td><code>test_tabular_drop_missing_rows_strategy</code> (<code>drop_rows</code> missing strategy + deduplication)</td>
+        <td>4 raw &rarr; 1 dup &rarr; 1 missing dropped &rarr; 2 final</td>
+        <td class="status-pass">PASSED</td>
+      </tr>
+      <tr>
+        <td><strong>TEST-05</strong></td>
+        <td><code>test_plain_text_log_processing_and_analytics</code> (<code>server_logs.txt</code> filtered for <code>ERROR</code>)</td>
+        <td>2 empty &amp; 2 dup removed; 2 ERROR lines kept</td>
+        <td class="status-pass">PASSED</td>
+      </tr>
+      <tr>
+        <td><strong>CLI-01</strong></td>
+        <td><code>python -m processor.cli --input sample_data\sales_dirty.csv --sort-col revenue --sort-order desc</code></td>
+        <td>34.64 ms duration; 433.03 rec/sec; 12 sorted rows</td>
+        <td class="status-pass">PASSED</td>
+      </tr>
+      <tr>
+        <td><strong>HTTP-01</strong></td>
+        <td>Live Uvicorn probe on <code>GET /</code> and <code>GET /api/health</code></td>
+        <td>HTML 200 (13,411 B); Health JSON 200 OK</td>
+        <td class="status-pass">PASSED</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-title">8. Ubuntu on VirtualBox &amp; Cloud Deployment</h2>
+  <p>
+    To support seamless deployment inside an <strong>Ubuntu VM on Oracle VirtualBox</strong> (configured with NAT
+    Port Forwarding rule Host <code>127.0.0.1:8000</code> &rarr; Guest <code>8000</code>), the repository includes
+    <code>ubuntu/setup_ubuntu.sh</code>, <code>ubuntu/run_server.sh</code>, and a <code>systemd</code> service
+    definition (<code>ubuntu/cloud-data-processor.service</code>) for persistent background execution:
+  </p>
+
+<pre>[Unit]
+Description=Cloud-Based Automated Data Processing and Storage System (Topic 27)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/cloud-data-processor
+EnvironmentFile=/home/ubuntu/cloud-data-processor/.env
+ExecStart=/home/ubuntu/cloud-data-processor/.venv/bin/uvicorn backend.app:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target</pre>
+
+  <p>
+    For cloud container and PaaS hosting, the project also provides a multi-stage-ready <code>Dockerfile</code>,
+    <code>Procfile</code>, and <code>render.yaml</code> blueprint exposing health checks at <code>/api/health</code>.
+  </p>
+
+  <h2 class="sec-title">9. Empirical Verification &amp; Observed Processing Output</h2>
+  <p>
+    The excerpt below shows the actual analytical summary and resource-utilization telemetry captured when running the
+    Python processor on <code>sample_data/sales_dirty.csv</code> (1,170 bytes) and probing the live FastAPI server:
+  </p>
+
+<pre>Source File      : sales_dirty.csv
+Detected Format  : tabular_csv (delimiter=',', encoding=utf-8-sig)
+RECORD COUNTS    : Raw=15 | Empty Removed=1 | Duplicates Removed=2 | Missing Handled=4 | Cleaned=12 | Final=12
+CLEANING ACTIONS :
+  * Standardized 8 column header(s) to snake_case.
+  * Trimmed whitespace &amp; normalized blank tokens across 8 column(s).
+  * Removed 1 completely empty row(s) and 2 duplicate record(s).
+  * Auto-detected numeric types for: order_id, units_sold, unit_price, revenue.
+  * Imputed 4 missing value(s) (median for numeric, 'Unknown' for text).
+  * Sorted records by 'revenue' (descending).
+NUMERIC STATS    : revenue -> min=125.0, max=1080.0, mean=592.125, median=600.0, std=340.4258, sum=7105.5
+RESOURCE USAGE   : Duration=34.64 ms | CPU Time=31.25 ms | Memory Delta=1.72 MB | Throughput=433.03 rec/sec</pre>
+
+  <div class="callout">
+    <strong>Verified Live Server Health Snapshot (<code>GET /api/health</code>):</strong>
+    <code>{"status": "ok", "storage": {"backend_mode": "local", "bucket_name": "cloud-data-processor-bucket", "region": "us-east-1"}, "system": {"os": "Windows 11", "python_version": "3.14.4", "cpu_cores": 12, "psutil_enabled": true}}</code>
+  </div>
+
+  <h2 class="sec-title">10. Conclusion &amp; Key Learnings</h2>
+  <p>
+    Through <strong>Project Topic #27</strong>, the team successfully designed, implemented, tested, and packaged a
+    complete <strong>Cloud-Based Automated Data Processing and Storage System</strong>. Key engineering outcomes include:
+  </p>
+  <ul>
+    <li><strong>Automated Data Engineering:</strong> Built a deterministic Python/Pandas pipeline capable of cleaning messy CSVs (whitespace, inconsistent headers, currency strings, empty rows, duplicates, missing values) as well as unstructured text logs.</li>
+    <li><strong>Cloud Object Storage Abstraction:</strong> Implemented an S3 prefix architecture (<code>raw/</code>, <code>processed/</code>, <code>reports/</code>) via <code>boto3</code> with automatic local S3 simulation fallback for zero-friction development.</li>
+    <li><strong>Resource &amp; Telemetry Visibility:</strong> Measured real-time host CPU, memory, disk, process RSS, and per-job execution latency and throughput.</li>
+    <li><strong>Ubuntu VirtualBox &amp; Cloud Readiness:</strong> Delivered automated VM provisioning scripts, <code>systemd</code> daemon supervision, Docker packaging, and Render cloud deployment configuration.</li>
+  </ul>
+
+</body>
+</html>
