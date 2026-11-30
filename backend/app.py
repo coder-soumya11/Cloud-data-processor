@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import uuid
 from pathlib import Path
 from typing import Any
@@ -181,7 +182,11 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
 
         job_id = f"job-{uuid.uuid4().hex[:10]}"
         job = job_store.create_job(job_id, filename, len(raw_bytes), options.to_dict())
-        background_tasks.add_task(_run_pipeline, job_id, filename, raw_bytes, options)
+        if os.getenv("VERCEL"):
+            _run_pipeline(job_id, filename, raw_bytes, options)
+            job = job_store.get_job(job_id) or job
+        else:
+            background_tasks.add_task(_run_pipeline, job_id, filename, raw_bytes, options)
         return JSONResponse(status_code=202, content={"job": job})
 
     @app.post("/api/jobs/run-sample")
@@ -223,7 +228,11 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         )
         job_id = f"job-{uuid.uuid4().hex[:10]}"
         job = job_store.create_job(job_id, safe_name, len(raw_bytes), options.to_dict())
-        background_tasks.add_task(_run_pipeline, job_id, safe_name, raw_bytes, options)
+        if os.getenv("VERCEL"):
+            _run_pipeline(job_id, safe_name, raw_bytes, options)
+            job = job_store.get_job(job_id) or job
+        else:
+            background_tasks.add_task(_run_pipeline, job_id, safe_name, raw_bytes, options)
         return JSONResponse(status_code=202, content={"job": job})
 
     @app.get("/api/jobs")

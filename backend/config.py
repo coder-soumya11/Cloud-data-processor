@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -15,6 +16,16 @@ except ImportError:
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def _default_runtime_dir() -> Path:
+    """Use writable temp directory on serverless platforms (e.g. Vercel) where BASE_DIR is read-only."""
+    if os.getenv("VERCEL") or not os.access(BASE_DIR, os.W_OK):
+        return Path(tempfile.gettempdir()) / "cloud-data-processor"
+    return BASE_DIR
+
+
+RUNTIME_DIR = _default_runtime_dir()
 
 
 @dataclass(frozen=True)
@@ -35,13 +46,14 @@ class Settings:
     s3_bucket_name: str = os.getenv("S3_BUCKET_NAME", "cloud-data-processor-bucket").strip()
     s3_endpoint_url: str = os.getenv("S3_ENDPOINT_URL", "").strip()
 
-    local_s3_dir: Path = Path(os.getenv("LOCAL_S3_DIR", str(BASE_DIR / "s3_local_bucket")))
-    jobs_db_path: Path = Path(os.getenv("JOBS_DB_PATH", str(BASE_DIR / "data" / "jobs.json")))
+    local_s3_dir: Path = Path(os.getenv("LOCAL_S3_DIR", str(RUNTIME_DIR / "s3_local_bucket")))
+    jobs_db_path: Path = Path(os.getenv("JOBS_DB_PATH", str(RUNTIME_DIR / "data" / "jobs.json")))
     frontend_dir: Path = BASE_DIR / "frontend"
 
 
 def get_settings() -> Settings:
     """Return a fresh Settings snapshot from current environment variables."""
+    runtime_dir = _default_runtime_dir()
     return Settings(
         host=os.getenv("APP_HOST", "0.0.0.0"),
         port=int(os.getenv("APP_PORT", "8000")),
@@ -53,6 +65,6 @@ def get_settings() -> Settings:
         aws_region=os.getenv("AWS_REGION", "us-east-1").strip(),
         s3_bucket_name=os.getenv("S3_BUCKET_NAME", "cloud-data-processor-bucket").strip(),
         s3_endpoint_url=os.getenv("S3_ENDPOINT_URL", "").strip(),
-        local_s3_dir=Path(os.getenv("LOCAL_S3_DIR", str(BASE_DIR / "s3_local_bucket"))),
-        jobs_db_path=Path(os.getenv("JOBS_DB_PATH", str(BASE_DIR / "data" / "jobs.json"))),
+        local_s3_dir=Path(os.getenv("LOCAL_S3_DIR", str(runtime_dir / "s3_local_bucket"))),
+        jobs_db_path=Path(os.getenv("JOBS_DB_PATH", str(runtime_dir / "data" / "jobs.json"))),
     )

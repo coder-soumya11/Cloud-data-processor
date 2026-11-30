@@ -391,7 +391,7 @@ function renderPreviewTable() {
   els.previewTable.innerHTML = headerHtml + bodyHtml;
 }
 
-async function selectJob(jobId) {
+async function selectJob(jobId, prefetchedJob = null) {
   if (!jobId) return;
   state.activeJobId = jobId;
   if (state.pollTimer) {
@@ -400,8 +400,10 @@ async function selectJob(jobId) {
   }
 
   try {
-    const data = await fetchJson(`/api/jobs/${encodeURIComponent(jobId)}`);
-    const job = data.job;
+    const job =
+      prefetchedJob && (prefetchedJob.status === "completed" || prefetchedJob.status === "failed")
+        ? prefetchedJob
+        : (await fetchJson(`/api/jobs/${encodeURIComponent(jobId)}`)).job;
     renderJobStatus(job);
     loadJobsHistory();
 
@@ -479,7 +481,7 @@ els.uploadForm.addEventListener("submit", async (e) => {
 
   try {
     const res = await fetchJson("/api/jobs/upload", { method: "POST", body: fd });
-    selectJob(res.job.job_id);
+    selectJob(res.job.job_id, res.job);
   } catch (err) {
     alert(`Upload failed: ${err.message}`);
   }
@@ -490,7 +492,7 @@ async function triggerSample(sampleName) {
   fd.append("sample_name", sampleName);
   try {
     const res = await fetchJson("/api/jobs/run-sample", { method: "POST", body: fd });
-    selectJob(res.job.job_id);
+    selectJob(res.job.job_id, res.job);
   } catch (err) {
     alert(`Sample run failed: ${err.message}`);
   }
